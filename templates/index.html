@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ سایت عاشقانه ما</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #c44569;
+            --accent: #ffa8c5;
+            --dark: #2d1b2e;
+            --light: #fff5f8;
+            --ali-color: #4a90e2;
+            --gandom-color: #ff6b9d;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f1 50%, #fff9fc 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 300;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            animation: slideInLeft 1s ease;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .music-info {
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 30px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        /* Kiss Counter */
+        .kiss-counter {
+            text-align: center;
+            padding: 50px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .kiss-number {
+            font-size: 6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 30px 0;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .kiss-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .kiss-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 12px 35px;
+            font-size: 1rem;
+        }
+
+        /* Inputs */
+        input[type="text"], input[type="file"], textarea {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ee5a6f 0%, #f29263 100%);
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-content {
+            padding: 20px;
+        }
+
+        .gallery-caption {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .gallery-date {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 15px;
+        }
+
+        .comment-section {
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .comment {
+            background: var(--light);
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .comment-date {
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 8px 15px;
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .comment-btn {
+            padding: 8px 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* Notes */
+        .note-item {
+            background: linear-gradient(135deg, #ffeef8 0%, #fff9fc 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .note-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .note-date {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .note-delete {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #ee5a6f 0%, #f29263 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Todos */
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .todo-item:hover {
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.2);
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .todo-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .todo-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        /* Chat */
+        .character-select {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .character-btn {
+            padding: 12px 30px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .character-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .chat-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .chat-message.ali {
+            flex-direction: row;
+        }
+
+        .chat-message.gandom {
+            flex-direction: row-reverse;
+        }
+
+        .chat-avatar {
+            font-size: 2rem;
+        }
+
+        .chat-bubble {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 15px;
+            max-width: 70%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .chat-message.ali .chat-bubble {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+
+        .chat-message.gandom .chat-bubble {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f1 100%);
+        }
+
+        .chat-time {
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+        }
+
+        /* Music */
+        .music-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .music-icon {
+            font-size: 2rem;
+        }
+
+        .music-info-content {
+            flex: 1;
+        }
+
+        .music-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .music-artist {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .play-music-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tabs {
+                gap: 10px;
+            }
+
+            .tab {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .kiss-number {
+                font-size: 4rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .music-player {
+                bottom: 15px;
+                left: 15px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="logout-btn" onclick="logout()">🚪 خروج</button>
+            <h1>❤️ سایت عاشقانه ما</h1>
+            <p class="subtitle">محل ذخیره خاطرات قشنگمون 💕</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('kiss')">💋 شمارنده بوس</button>
+            <button class="tab" onclick="switchTab('gallery')">📷 گالری</button>
+            <button class="tab" onclick="switchTab('notes')">📝 یادداشت‌ها</button>
+            <button class="tab" onclick="switchTab('todos')">✅ کارها</button>
+            <button class="tab" onclick="switchTab('chat')">💬 چت</button>
+            <button class="tab" onclick="switchTab('music')">🎵 موزیک</button>
+        </div>
+
+        <!-- Kiss Counter -->
+        <div id="kissSection" class="content-section active">
+            <div class="card kiss-counter">
+                <h3>💋 شمارنده بوس</h3>
+                <div class="kiss-number" id="kissCount">0</div>
+                <button class="kiss-btn" onclick="addKiss()">😘 بوس کن!</button>
+                <br>
+                <button class="kiss-btn reset-btn" onclick="resetKiss()">🔄 ریست</button>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div id="gallerySection" class="content-section">
+            <div class="card">
+                <h3>📷 آپلود عکس جدید</h3>
+                <input type="file" id="imageInput" accept="image/*" onchange="handleImageSelect(event)">
+                <input type="text" id="caption" placeholder="یه متن قشنگ بنویس...">
+                <button class="btn" onclick="uploadImage()">📤 آپلود عکس</button>
+                <div class="loading" id="galleryLoading">در حال بارگذاری...</div>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <!-- Notes -->
+        <div id="notesSection" class="content-section">
+            <div class="card">
+                <h3>📝 یادداشت جدید</h3>
+                <textarea id="noteText" placeholder="یه خاطره یا یادداشت قشنگ بنویس..."></textarea>
+                <button class="btn" onclick="addNote()">💾 ذخیره یادداشت</button>
+                <div class="loading" id="notesLoading">در حال بارگذاری...</div>
+            </div>
+
+            <div id="notesList"></div>
+        </div>
+
+        <!-- Todos -->
+        <div id="todosSection" class="content-section">
+            <div class="card">
+                <h3>✅ افزودن کار جدید</h3>
+                <input type="text" id="todoText" placeholder="چه کاری باید انجام بدیم؟">
+                <button class="btn" onclick="addTodo()">➕ اضافه کن</button>
+                <div class="loading" id="todoLoading">در حال بارگذاری...</div>
+            </div>
+
+            <div id="todoList"></div>
+        </div>
+
+        <!-- Chat -->
+        <div id="chatSection" class="content-section">
+            <div class="card">
+                <h3>💬 چت باهم</h3>
+                <div class="character-select">
+                    <button class="character-btn active" id="aliBtn" onclick="selectCharacter('ali')">👦 علی</button>
+                    <button class="character-btn" id="gandomBtn" onclick="selectCharacter('gandom')">👧 گندم</button>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-box" id="chatBox"></div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="پیامت رو بنویس...">
+                        <button class="btn" onclick="sendMessage()">📤 ارسال</button>
+                    </div>
+                </div>
+                <button class="btn delete-btn" onclick="clearAllChats()" style="margin-top: 15px;">🗑️ پاک کردن همه چت‌ها</button>
+            </div>
+        </div>
+
+        <!-- Music -->
+        <div id="musicSection" class="content-section">
+            <div class="card">
+                <h3>🎵 آپلود موزیک جدید</h3>
+                <input type="file" id="musicInput" accept="audio/*" onchange="handleMusicSelect(event)">
+                
+                <div id="uploadMusicForm" style="display: none;">
+                    <input type="text" id="musicTitle" placeholder="نام آهنگ">
+                    <input type="text" id="musicArtist" placeholder="خواننده (اختیاری)">
+                    <button class="btn" onclick="uploadMusic()">📤 آپلود موزیک</button>
+                </div>
+                
+                <div class="loading" id="musicLoading">در حال بارگذاری...</div>
+            </div>
+
+            <div id="musicList"></div>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-btn" id="musicToggle" onclick="toggleMusic()">▶️</button>
+        <div class="music-info">
+            <div id="currentSongTitle" style="font-weight: 600;">موزیک</div>
+            <div id="currentSongArtist" style="font-size: 0.8rem; color: #999;">خاموش</div>
+        </div>
+        <audio id="musicPlayer" loop></audio>
+    </div>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB6etPvICAf_WoKQnf9Ypa7TE88iRCrp88",
+            authDomain: "love-site-da53f.firebaseapp.com",
+            projectId: "love-site-da53f",
+            storageBucket: "love-site-da53f.firebasestorage.app",
+            messagingSenderId: "141346841014",
+            appId: "1:141346841014:web:559766ceca58b105192117"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Global variables
+        let selectedImage = null;
+        let selectedMusic = null;
+        let currentCharacter = 'ali';
+        let currentPlayingSong = null;
+
+        // Tab switching
+        function switchTab(tab) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(tab + 'Section').classList.add('active');
+            
+            // Add active to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Logout
+        function logout() {
+            window.location.href = '/logout';
+        }
+
+        // Kiss Counter
+        async function addKiss() {
+            try {
+                const docRef = db.collection('data').doc('kissCounter');
+                const doc = await docRef.get();
+                const currentCount = doc.exists ? doc.data().count : 0;
+                
+                await docRef.set({ count: currentCount + 1 });
+                await loadKissCount();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('خطا در ذخیره!');
+            }
+        }
+
+        async function resetKiss() {
+            if (confirm('مطمئنی می‌خوای ریست کنی؟')) {
+                try {
+                    await db.collection('data').doc('kissCounter').set({ count: 0 });
+                    await loadKissCount();
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('خطا در ریست!');
+                }
+            }
+        }
+
+        async function loadKissCount() {
+            try {
+                const doc = await db.collection('data').doc('kissCounter').get();
+                const count = doc.exists ? doc.data().count : 0;
+                document.getElementById('kissCount').textContent = count;
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Gallery
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 5000000) {
+                    alert('حجم عکس نباید بیشتر از 5 مگابایت باشه!');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    selectedImage = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function uploadImage() {
+            if (!selectedImage) {
+                alert('لطفاً ابتدا عکس رو انتخاب کن!');
+                return;
+            }
+
+            const caption = document.getElementById('caption').value.trim();
+            
+            document.getElementById('galleryLoading').style.display = 'block';
+
+            try {
+                await db.collection('gallery').add({
+                    image: selectedImage,
+                    caption: caption,
+                    date: new Date().toLocaleString('fa-IR'),
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                    comments: []
+                });
+
+                selectedImage = null;
+                document.getElementById('caption').value = '';
+                document.getElementById('imageInput').value = '';
+                await loadGallery();
+                alert('عکس آپلود شد! ❤️');
+            } catch (error) {
+                console.error('Error:', error);
+                alert('خطا در آپلود عکس!');
+            }
+
+            document.getElementById('galleryLoading').style.display = 'none';
+        }
+
+        async function deleteGalleryItem(id) {
+            if (confirm('مطمئنی می‌خوای این عکس رو حذف کنی؟')) {
+                try {
+                    await db.collection('gallery').doc(id).delete();
+                    await loadGallery();
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('خطا در حذف عکس!');
+                }
+            }
+        }
+
+        async function addComment(id) {
+            const input = document.getElementById('commentInput' + id);
+            const comment = input.value.trim();
+            
+            if (!comment) return;
+
+            try {
+                const doc = await db.collection('gallery').doc(id).get();
+                const comments = doc.data().comments || [];
+                
+                comments.push({
+                    text: comment,
+                    date: new Date().toLocaleString('fa-IR')
+                });
+
+                await db.collection('gallery').doc(id).update({ comments: comments });
+                
+                input.value = '';
+                await loadGallery();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('خطا در افزودن کامنت!');
+            }
+        }
+
+        async function loadGallery() {
+            document.getElementById('galleryLoading').style.display = 'block';
+            
+            try {
+                const snapshot = await db.collection('gallery').orderBy('timestamp', 'desc').get();
+                const grid = document.getElementById('galleryGrid');
+                grid.innerHTML = '';
+
+                snapshot.forEach(doc => {
+                    const item = doc.data();
+                    const div = document.createElement('div');
+                    div.className = 'gallery-item';
+                    
+                    let commentsHTML = '';
+                    if (item.comments && item.comments.length > 0) {
+                        commentsHTML = '<div class="comment-section">';
+                        item.comments.forEach(comment => {
+                            commentsHTML += `
+                                <div class="comment">
+                                    ${comment.text}
+                                    <div class="comment-date">${comment.date}</div>
+                                </div>
+                            `;
+                        });
+                        commentsHTML += '</div>';
+                    }
+
+                    div.innerHTML = `
+                        <img src="${item.image}" alt="عکس" class="gallery-img">
+                        <div class="gallery-content">
+                            <div class="gallery-caption">${item.caption}</div>
+                            <div class="gallery-date">${item.date}</div>
+                            ${commentsHTML}
+                            <div class="comment-form">
+                                <input type="text" class="comment-input" id="commentInput${doc.id}" placeholder="کامنت بذار...">
+                                <button class="comment-btn" onclick="addComment('${doc.id}')">💬</button>
+                            </div>
+                            <button class="delete-btn" onclick="deleteGalleryItem('${doc.id}')">🗑️ حذف</button>
+                        </div>
+                    `;
+                    grid.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error:', error);
+            }
+
+            document.getElementById('galleryLoading').style.display = 'none';
+        }
+
+        // Notes
+        async function addNote() {
+            const text = document.getElementById('noteText').value.trim();
+            
+            if (!text) {
+                alert('لطفاً متن یادداشت رو بنویس!');
+                return;
+            }
+
+            document.getElementById('notesLoading').style.display = 'block';
+
+            try {
+                await db.collection('notes').add({
+                    text: text,
+                    date: new Date().toLocaleString('fa-IR'),
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                document.getElementById('noteText').value = '';
+                await loadNotes();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('خطا در ذخیره یادداشت!');
+            }
+
+            document.getElementById('notesLoading').style.display = 'none';
+        }
+
+        async function deleteNote(id) {
+            if (confirm('مطمئنی می‌خوای این یادداشت رو حذف کنی؟')) {
+                try {
+                    await db.collection('notes').doc(id).delete();
+                    await loadNotes();
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('خطا در حذف یادداشت!');
+                }
+            }
+        }
+
+        async function loadNotes() {
+            document.getElementById('notesLoading').style.display = 'block';
+            
+            try {
+                const snapshot = await db.collection('notes').orderBy('timestamp', 'desc').get();
+                const list = document.getElementById('notesList');
+                list.innerHTML = '';
+
+                snapshot.forEach(doc => {
+                    const note = doc.data();
+                    const div = document.createElement('div');
+                    div.className = 'note-item';
+                    div.innerHTML = `
+                        <button class="note-delete" onclick="deleteNote('${doc.id}')">🗑️ حذف</button>
+                        <div class="note-text">${note.text}</div>
+                        <div class="note-date">📅 ${note.date}</div>
+                    `;
+                    list.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error:', error);
+            }
+
+            document.getElementById('notesLoading').style.display = 'none';
+        }
+
+        // Todos
+        async function addTodo() {
+            const text = document.getElementById('todoText').value.trim();
+            
+            if (!text) {
+                alert('لطفاً متن کار رو بنویس!');
+                return;
+            }
+
+            document.getElementById('todoLoading').style.display = 'block';
+
+            try {
+                await db.collection('todos').add({
+                    text: text,
+                    completed: false,
+                    date: new Date().toLocaleDateString('fa-IR'),
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                document.getElementById('todoText').value = '';
+                await loadTodos();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('خطا در افزودن کار!');
+            }
+
+            document.getElementById('todoLoading').style.display = 'none';
+        }
+
+        async function toggleTodo(id) {
+            try {
+                const doc = await db.collection('todos').doc(id).get();
+                const completed = doc.data().completed;
+                
+                await db.collection('todos').doc(id).update({
+                    completed: !completed
+                });
+                
+                await loadTodos();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('خطا در تغییر وضعیت!');
+            }
+        }
+
+        async function deleteTodo(id) {
+            if (confirm('مطمئنی می‌خوای این کار رو حذف کنی؟')) {
+                try {
+                    await db.collection('todos').doc(id).delete();
+                    await loadTodos();
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('خطا در حذف کار!');
+                }
+            }
+        }
+
+        async function loadTodos() {
+            document.getElementById('todoLoading').style.display = 'block';
+            
+            try {
+                const snapshot = await db.collection('todos').orderBy('timestamp', 'desc').get();
+                const list = document.getElementById('todoList');
+                list.innerHTML = '';
+
+                snapshot.forEach(doc => {
+                    const todo = doc.data();
+                    const div = document.createElement('div');
+                    div.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+                    div.innerHTML = `
+                        <input type="checkbox" class="todo-checkbox" 
+                               ${todo.completed ? 'checked' : ''} 
+                               onchange="toggleTodo('${doc.id}')">
+                        <div class="todo-text">${todo.text}</div>
+                        <button class="delete-btn" onclick="deleteTodo('${doc.id}')">🗑️</button>
+                    `;
+                    list.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error:', error);
+            }
+
+            document.getElementById('todoLoading').style.display = 'none';
+        }
+
+        // Chat
+        function selectCharacter(character) {
+            currentCharacter = character;
+            
+            document.getElementById('aliBtn').classList.remove('active');
+            document.getElementById('gandomBtn').classList.remove('active');
+            
+            if (character === 'ali') {
+                document.getElementById('aliBtn').classList.add('active');
+            } else {
+                document.getElementById('gandomBtn').classList.add('active');
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            try {
+                await db.collection('chats').add({
+                    sender: currentCharacter,
+                    message: message,
+                    time: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                input.value = '';
+                await loadChats();
+                
+                // Scroll to bottom
+                const chatBox = document.getElementById('chatBox');
+                chatBox.scrollTop = chatBox.scrollHeight;
+            } catch (error) {
+                console.error('Error:', error);
+                alert('خطا در ارسال پیام!');
+            }
+        }
+
+        async function clearAllChats() {
+            if (confirm('مطمئنی می‌خوای همه چت‌ها رو پاک کنی؟')) {
+                try {
+                    const snapshot = await db.collection('chats').get();
+                    const batch = db.batch();
+                    
+                    snapshot.forEach(doc => {
+                        batch.delete(doc.ref);
+                    });
+                    
+                    await batch.commit();
+                    await loadChats();
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('خطا در پاک کردن چت‌ها!');
+                }
+            }
+        }
+
+        async function loadChats() {
+            try {
+                const snapshot = await db.collection('chats').orderBy('timestamp', 'asc').get();
+                const chatBox = document.getElementById('chatBox');
+                chatBox.innerHTML = '';
+
+                snapshot.forEach(doc => {
+                    const chat = doc.data();
+                    const div = document.createElement('div');
+                    div.className = `chat-message ${chat.sender}`;
+                    
+                    const emoji = chat.sender === 'ali' ? '👦' : '👧';
+                    
+                    div.innerHTML = `
+                        <div class="chat-avatar">${emoji}</div>
+                        <div>
+                            <div class="chat-bubble">
+                                ${chat.message}
+                            </div>
+                            <div class="chat-time">${chat.time}</div>
+                        </div>
+                    `;
+                    chatBox.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Music
+        function handleMusicSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 10000000) {
+                    alert('حجم فایل نباید بیشتر از 10 مگابایت باشه!');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    selectedMusic = e.target.result;
+                    document.getElementById('uploadMusicForm').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function uploadMusic() {
+            if (!selectedMusic) return;
+            
+            const title = document.getElementById('musicTitle').value.trim();
+            const artist = document.getElementById('musicArtist').value.trim();
+            
+            if (!title) {
+                alert('لطفاً نام آهنگ رو وارد کن!');
+                return;
+            }
+            
+            document.getElementById('musicLoading').style.display = 'block';
+            
+            try {
+                await db.collection('music').add({
+                    title: title,
+                    artist: artist || 'نامشخص',
+                    file: selectedMusic,
+                    date: new Date().toLocaleDateString('fa-IR'),
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                selectedMusic = null;
+                document.getElementById('musicTitle').value = '';
+                document.getElementById('musicArtist').value = '';
+                document.getElementById('uploadMusicForm').style.display = 'none';
+                document.getElementById('musicInput').value = '';
+                await loadMusic();
+                alert('موزیک آپلود شد! 🎵');
+            } catch (error) {
+                console.error('Error:', error);
+                alert('خطا در آپلود موزیک!');
+            }
+            
+            document.getElementById('musicLoading').style.display = 'none';
+        }
+
+        async function deleteMusic(id) {
+            if (confirm('مطمئنی می‌خوای این آهنگ رو حذف کنی؟')) {
+                try {
+                    await db.collection('music').doc(id).delete();
+                    if (currentPlayingSong && currentPlayingSong.id === id) {
+                        stopMusic();
+                    }
+                    await loadMusic();
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('خطا در حذف آهنگ!');
+                }
+            }
+        }
+
+        async function loadMusic() {
+            document.getElementById('musicLoading').style.display = 'block';
+            
+            try {
+                const snapshot = await db.collection('music').orderBy('timestamp', 'desc').get();
+                const list = document.getElementById('musicList');
+                list.innerHTML = '';
+
+                snapshot.forEach(doc => {
+                    const song = doc.data();
+                    const div = document.createElement('div');
+                    div.className = 'music-item';
+                    
+                    const songData = {
+                        id: doc.id,
+                        title: song.title,
+                        artist: song.artist,
+                        file: song.file
+                    };
+                    
+                    div.innerHTML = `
+                        <div class="music-icon">🎵</div>
+                        <div class="music-info-content">
+                            <div class="music-title">${song.title}</div>
+                            <div class="music-artist">${song.artist}</div>
+                        </div>
+                        <button class="play-music-btn" onclick='playMusicItem(${JSON.stringify(songData)})'>▶️ پخش</button>
+                        <button class="delete-btn" onclick="deleteMusic('${doc.id}')">🗑️</button>
+                    `;
+                    list.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error:', error);
+            }
+
+            document.getElementById('musicLoading').style.display = 'none';
+        }
+
+        function playMusicItem(song) {
+            currentPlayingSong = song;
+            const player = document.getElementById('musicPlayer');
+            player.src = song.file;
+            player.play();
+            
+            document.getElementById('currentSongTitle').textContent = song.title;
+            document.getElementById('currentSongArtist').textContent = song.artist;
+            document.getElementById('musicToggle').textContent = '⏸️';
+        }
+
+        function toggleMusic() {
+            const player = document.getElementById('musicPlayer');
+            const toggle = document.getElementById('musicToggle');
+            
+            if (player.paused) {
+                if (currentPlayingSong) {
+                    player.play();
+                    toggle.textContent = '⏸️';
+                } else {
+                    alert('لطفاً ابتدا یک آهنگ انتخاب کن!');
+                }
+            } else {
+                player.pause();
+                toggle.textContent = '▶️';
+            }
+        }
+
+        function stopMusic() {
+            const player = document.getElementById('musicPlayer');
+            player.pause();
+            player.src = '';
+            currentPlayingSong = null;
+            document.getElementById('currentSongTitle').textContent = 'موزیک';
+            document.getElementById('currentSongArtist').textContent = 'خاموش';
+            document.getElementById('musicToggle').textContent = '▶️';
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadKissCount();
+            loadGallery();
+            loadNotes();
+            loadTodos();
+            loadChats();
+            loadMusic();
+        });
+
+        // Enter key support
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                if (e.target.id === 'todoText') addTodo();
+                else if (e.target.id === 'noteText' && !e.shiftKey) addNote();
+                else if (e.target.id === 'chatInput') sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
